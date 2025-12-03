@@ -1,0 +1,5 @@
+{
+  "name": "ReadEase Demo",
+  "description": "A web-based simulation of the ReadEase browser extension features, demonstrating AI-driven reading enhancement, summarization, and focus filtering.",
+  "requestFramePermissions": []
+}

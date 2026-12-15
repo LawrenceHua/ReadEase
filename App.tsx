@@ -50,7 +50,7 @@ const App: React.FC = () => {
       ctx.save(); ctx.setLineDash([5, 4]); ctx.strokeStyle = dk ? '#f87171' : '#991b1b';
       ctx.beginPath(); ctx.moveTo(12, ty); ctx.lineTo(w - 12, ty); ctx.stroke(); ctx.restore();
     }
-    ctx.fillStyle = dk ? '#b8c0cc' : '#4b5563'; ctx.font = '600 11px ui-monospace, Menlo, monospace';
+    ctx.fillStyle = dk ? '#d1d5db' : '#374151'; ctx.font = '600 11px ui-monospace, Menlo, monospace';
     ctx.fillText(`SENTENCES: ${sentences.length}  THRESHOLD: ${isFilteringEnabled ? `${filterThreshold}%` : 'OFF'}  FOCUSED: ${visibleCount}`, 16, h - 4);
   }, [sentences, filterThreshold, isFilteringEnabled, theme, visibleCount]);
 

@@ -7,7 +7,11 @@ export interface SentenceData {
 export interface AnalysisResult {
   sentences: SentenceData[];
   summary: string;
+  mode: 'local';
+  modeNote: string;
 }
+
+export const INITIAL_MODE_NOTE = "Local client-side mode (no API key required)";
 
 export interface AppState {
   rawText: string;

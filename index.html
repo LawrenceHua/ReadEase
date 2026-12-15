@@ -1,32 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ReadEase - AI Reader Demo</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <style>
-      body {
-        font-family: 'Inter', sans-serif;
-      }
-      .font-serif {
-        font-family: 'Merriweather', serif;
-      }
-    </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react": "https://aistudiocdn.com/react@^19.2.0"
-  }
-}
-</script>
-</head>
-  <body class="bg-slate-50 text-slate-900">
-    <div id="root"></div>
+    <meta name="description" content="ReadEase client-side reading studio with bionic bolding, local relevance filtering, summaries, and speech." />
+    <title>ReadEase — Client-Side Bionic &amp; Focus Reading Studio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e40af'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='700' fill='%23fff'%3ER%3C/text%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <div id="root">
+      <div data-state="ready">
+        <a class="skip-link" href="#main-content">Skip to reader</a>
+        <header class="hd"><div class="wrap hd-in"><div class="row"><span class="bname">ReadEase</span><span class="pill">100% Local</span></div><nav class="row" aria-label="Primary navigation"><a class="nlink" href="#reader-workspace">Reader</a><a class="nlink" href="#how-it-works">How It Works</a><a class="nlink" href="https://github.com/LawrenceHua/ReadEase" rel="noreferrer">Source</a></nav></div></header>
+        <main id="main-content" class="wrap main">
+          <section class="hero" aria-labelledby="hero-h">
+            <div class="stack"><span class="eyebrow">Client-Side Reading Studio</span><h1 id="hero-h" class="h1">Read faster with bionic focus and local clarity</h1><p class="sub">Highlight opening word anchors, dim filler sentences, and summarize any passage right in your browser without an API key.</p><div class="row"><a class="btn btn-p" href="#reader-workspace">Open Live Reader</a></div></div>
+            <figure class="fig"><svg role="img" width="460" height="148" viewBox="0 0 460 148" aria-label="Bionic bolding and focus lens preview"><title>Bionic Focus Lens</title><rect x="4" y="4" width="452" height="140" rx="12" fill="#fff" stroke="#dfd9cc" /><rect x="20" y="44" width="420" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" /><rect x="20" y="106" width="420" height="22" rx="6" fill="#eff6ff" stroke="#bfdbfe" /></svg></figure>
+          </section>
+          <div class="sbar" data-state="ready"><span role="status" aria-live="polite">Local client-side mode (no API key required)</span><div class="row"><span class="mono">Focused: 13/15 (87%)</span><div class="ptrack" role="progressbar" aria-label="Focused sentence ratio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87"><div class="pfill" style="width: 87%"></div></div></div></div>
+          <section id="reader-workspace" class="grid" aria-label="Interactive reading workspace">
+            <article class="card"><div class="rhd"><h2 class="h2">Article Canvas</h2></div><div class="box"><h3 class="h3">Live Relevance Spectrum</h3><canvas width="640" height="112" class="cv" role="img" aria-label="Live sentence relevance bar chart"></canvas></div><div class="prose"><div>Artificial Intelligence (AI) is rapidly transforming modern technology. Ultimately, the future of AI depends on governance.</div></div></article>
+            <aside class="card ctrl" aria-label="Reading controls and summary"><h2 class="h2">Reading Controls</h2><div class="box" aria-live="polite" data-state="ready"><h3 class="h3">Extractive Summary</h3><p class="sub">AI is transforming healthcare, transit, and education while introducing governance challenges.</p></div></aside>
+          </section>
+          <section id="how-it-works" class="card stack" aria-labelledby="pipe-h"><h2 id="pipe-h" class="h2">How Client-Side Scoring Works</h2><p class="sub">ReadEase scores and summarizes text deterministically in browser memory with zero API keys.</p><figure class="fig"><img src="%BASE_URL%reading-pipeline.svg" width="720" height="180" alt="Three-stage ReadEase local reading pipeline" /><figcaption class="hint">Browser-local pipeline powering Smart Bolding, Focus Filtering, and summaries.</figcaption></figure><details class="det"><summary>Inspect the deterministic 0–100 relevance formula</summary><ul><li>Keyword density (52%), positional salience (26%), and signal cues (22%).</li></ul></details></section>
+        </main>
+        <footer class="ft"><div class="wrap ft-in"><span>ReadEase — Local browser reading assistant prototype.</span><div class="row"><a class="nlink" href="#reader-workspace">Reader</a><a class="nlink" href="https://github.com/LawrenceHua/ReadEase" rel="noreferrer">GitHub</a></div></div></footer>
+      </div>
+    </div>
+    <script type="module" src="/index.tsx"></script>
   </body>
 </html>

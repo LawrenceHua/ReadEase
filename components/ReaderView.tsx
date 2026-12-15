@@ -17,17 +17,16 @@ const ReaderView: React.FC<ReaderViewProps> = ({
 
   // Helper to apply "Bionic" bolding to a single word
   const renderBionicWord = (word: string, key: string) => {
-    if (!isBoldingEnabled || word.length < 2) return <span key={key}>{word} </span>;
+    if (!isBoldingEnabled || word.length < 2) return <span key={key}>{word}</span>;
 
-    // Strict requirements: "highlight the first letter"
-    const firstChar = word.charAt(0);
-    const rest = word.slice(1);
+    const leadCount = word.length <= 4 ? 1 : word.length <= 7 ? 2 : 3;
+    const firstChar = word.slice(0, leadCount);
+    const rest = word.slice(leadCount);
 
     return (
-      <span key={key} className="inline-block whitespace-pre">
-        <strong className="font-bold text-slate-900">{firstChar}</strong>
-        {/* Changed from font-light text-slate-700 to font-normal text-slate-800 to fix greyed out appearance */}
-        <span className="font-normal text-slate-800">{rest} </span>
+      <span key={key}>
+        <strong className="bl">{firstChar}</strong>
+        <span className="br">{rest}</span>
       </span>
     );
   };
@@ -43,33 +42,36 @@ const ReaderView: React.FC<ReaderViewProps> = ({
 
   if (!sentences || sentences.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center h-64 text-slate-400">
-        <p>No content to display.</p>
-        <p className="text-sm">Enter text or load the demo.</p>
+      <div className="box" role="status">
+        <p>No content to display. Enter text or load the demo.</p>
       </div>
     );
   }
 
-  return (
-    <div className="prose prose-lg max-w-none font-serif leading-loose text-slate-800">
-      {sentences.map((sentence) => {
-        // Determine opacity/blur based on score
-        const isLowRelevance = sentence.relevanceScore < filterThreshold;
-        const shouldBlur = isFilteringEnabled && isLowRelevance;
+  const blocks: SentenceData[][] = [];
+  for (let i = 0; i < sentences.length; i += 3) blocks.push(sentences.slice(i, i + 3));
 
-        return (
-          <span
-            key={sentence.id}
-            className={`
-              transition-all duration-300 ease-in-out cursor-text relative
-              ${shouldBlur ? 'filter blur-[3px] opacity-40 hover:blur-0 hover:opacity-100 select-none hover:select-auto' : 'opacity-100'}
-            `}
-            title={shouldBlur ? `Relevance Score: ${sentence.relevanceScore}% (Low)` : `Relevance Score: ${sentence.relevanceScore}%`}
-          >
-            {renderSentenceContent(sentence.text)}{' '}
-          </span>
-        );
-      })}
+  return (
+    <div className="prose" aria-label="Formatted reading canvas">
+      {blocks.map((group, gi) => (
+        <div key={`g-${gi}`}>
+          {group.map((sentence) => {
+            const isLowRelevance = sentence.relevanceScore < filterThreshold;
+            const shouldBlur = isFilteringEnabled && isLowRelevance;
+
+            return (
+              <span
+                key={sentence.id}
+                tabIndex={shouldBlur ? 0 : undefined}
+                className={`sent${shouldBlur ? ' blur' : ''}`}
+                title={shouldBlur ? `Relevance Score: ${sentence.relevanceScore}% (hover or focus to reveal)` : `Relevance Score: ${sentence.relevanceScore}%`}
+              >
+                {renderSentenceContent(sentence.text)}{' '}
+              </span>
+            );
+          })}
+        </div>
+      ))}
     </div>
   );
 };

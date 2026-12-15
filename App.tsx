@@ -177,8 +177,8 @@ const App: React.FC = () => {
           </figure>
         </section>
 
-        <div className="sbar" role="status" aria-live="polite" data-state={isAnalyzing ? 'analyzing' : 'ready'}>
-          <span>{modeNote}</span>
+        <div className="sbar" data-state={isAnalyzing ? 'analyzing' : 'ready'}>
+          <span role="status" aria-live="polite">{modeNote}</span>
           <div className="row">
             <span className="mono">Focused: {visibleCount}/{sentences.length} ({focusPct}%)</span>
             <div className="ptrack" role="progressbar" aria-label="Focused sentence ratio" aria-valuemin={0} aria-valuemax={100} aria-valuenow={focusPct}>
@@ -210,7 +210,7 @@ const App: React.FC = () => {
                 <h3 className="h3">Live Relevance Spectrum</h3>
                 <span className="mono">Threshold: {filterThreshold}%</span>
               </div>
-              <canvas ref={canvasRef} width={640} height={112} className="cv" aria-label="Live sentence relevance bar chart" />
+              <canvas ref={canvasRef} width={640} height={112} className="cv" role="img" aria-label="Live sentence relevance bar chart" />
             </div>
 
             {isEditing ? (

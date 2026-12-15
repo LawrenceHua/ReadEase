@@ -10,11 +10,27 @@ const CUES = new Set(
 export function splitSentences(text: string): string[] {
   const clean = text.replace(/\s+/g, " ").trim();
   if (!clean) return [];
-  return (clean.match(/[^.!?]+[.!?]+(?=\s|$)|[^.!?]+$/g) || [clean]).map((s) => s.trim()).filter(Boolean);
+  const Seg = (Intl as unknown as {
+    Segmenter?: new (
+      locale?: string,
+      opts?: { granularity: string }
+    ) => { segment: (input: string) => Iterable<{ segment: string }> };
+  }).Segmenter;
+  if (typeof Seg === "function") {
+    return Array.from(
+      new Seg(undefined, { granularity: "sentence" }).segment(clean),
+      (part) => part.segment.trim()
+    ).filter(Boolean);
+  }
+  return (clean.match(/(?:[^.!?]|[.!?](?=\S))+(?:[.!?]+(?=\s|$)|$)|[.!?]+/g) || [clean])
+    .map((s) => s.trim())
+    .filter(Boolean);
 }
 
-const tokens = (s: string) =>
-  (s.toLowerCase().match(/[a-z0-9][a-z0-9'-]*/g) || []).filter((w) => w.length >= 3 && !STOP.has(w));
+const tokens = (s: string): string[] => {
+  const matched: string[] = s.toLowerCase().match(/[a-z0-9][a-z0-9'-]*/g) || [];
+  return matched.filter((w) => w.length >= 3 && !STOP.has(w));
+};
 
 export function analyzeContentLocal(text: string): AnalysisResult {
   const list = splitSentences(text);
